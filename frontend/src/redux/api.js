@@ -77,10 +77,22 @@ export const fetchUsers = () => async (dispatch) => {
 
 export const createUser = (user) => async (dispatch) => {
   try {
-    const res = await axios.post(`${API_BASE}/api/users`, user);
+    const res = await axios.post(`${API_BASE}/api/users/register`, user);
     dispatch(add_user(res.data));
+    return res.data;
   } catch (err) {
     console.error("Error adding user", err);
+    throw err;
+  }
+};
+
+export const loginUser = (credentials) => async (dispatch) => {
+  try {
+    const res = await axios.post(`${API_BASE}/api/users/login`, credentials);
+    return res.data;
+  } catch (err) {
+    console.error("Error logging in", err);
+    throw err;
   }
 };
 
@@ -114,6 +126,17 @@ export const fetchOrders = () => async (dispatch) => {
 };
 
 // Delete order
+export const updateOrder = (id, data) => async (dispatch) => {
+  try {
+    const res = await axios.put(`${API_BASE}/api/orders/${id}`, data);
+    dispatch(fetchOrders()); // Refetch orders to get updated data
+    return res.data;
+  } catch (err) {
+    console.error("Error updating order", err);
+    throw err;
+  }
+};
+
 export const deleteOrder = (id) => async (dispatch) => {
   try {
     await axios.delete(`${API_BASE}/api/orders/${id}`);

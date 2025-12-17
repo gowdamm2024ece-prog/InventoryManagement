@@ -1,17 +1,41 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { createUser } from "../../../redux/api";
+import { change_user } from "../../../redux/actions";
 import "./Register.css";
 
 const Register = () => {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [role, setRole] = useState("user");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log({ name, email, password });
-    navigate('/user')
+    setLoading(true);
+    setError("");
+    
+    try {
+      const userData = { name, email, password, role };
+      const newUser = await dispatch(createUser(userData));
+      dispatch(change_user(newUser));
+      
+      // Navigate based on role
+      if (role === 'admin') {
+        navigate('/admin');
+      } else {
+        navigate('/user');
+      }
+    } catch (err) {
+      setError("Registration failed. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -19,6 +43,8 @@ const Register = () => {
       <div className="auth-card">
         <h2 className="auth-title">Register</h2>
 
+        {error && <div className="error-message">{error}</div>}
+        
         <form onSubmit={handleSubmit}>
           <input
             type="text"
@@ -47,8 +73,17 @@ const Register = () => {
             required
           />
 
-          <button type="submit" className="auth-btn">
-            Register
+          <select
+            className="auth-input"
+            value={role}
+            onChange={(e) => setRole(e.target.value)}
+          >
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+          </select>
+
+          <button type="submit" className="auth-btn" disabled={loading}>
+            {loading ? "Registering..." : "Register"}
           </button>
         </form>
 

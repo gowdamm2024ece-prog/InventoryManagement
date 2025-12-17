@@ -10,7 +10,8 @@ function AddProduct() {
     name: "",
     category: "",
     price: "",
-    stock: ""
+    stock: "",
+    image: ""
   });
 
   const [loading, setLoading] = useState(false);
@@ -45,7 +46,8 @@ function AddProduct() {
         name: "",
         category: "",
         price: "",
-        stock: ""
+        stock: "",
+        image: ""
       });
     } catch (error) {
       setMessage(`❌ ${error.message || "Failed to add product"}`);
@@ -89,6 +91,14 @@ function AddProduct() {
           name="stock"
           placeholder="Stock Quantity"
           value={formData.stock}
+          onChange={handleChange}
+        />
+
+        <input
+          type="url"
+          name="image"
+          placeholder="Image URL"
+          value={formData.image}
           onChange={handleChange}
         />
 

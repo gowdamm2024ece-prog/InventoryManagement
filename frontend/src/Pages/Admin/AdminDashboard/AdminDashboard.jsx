@@ -1,12 +1,27 @@
 import React from "react";
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { change_user } from "../../../redux/actions";
 import "./AdminDashboard.css";
 
 function AdminDashboard() {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const handleLogout = () => {
+    dispatch(change_user(null));
+    navigate('/');
+  };
+
   return (
     <div className="admin-container">
       <div className="admin-sidebar">
-        <h2>Admin Panel</h2>
+        <div className="admin-header">
+          <h2>Admin Panel</h2>
+          <button className="logout-btn" onClick={handleLogout}>
+            Logout
+          </button>
+        </div>
 
         <NavLink to="products" className="admin-link">
           All Products

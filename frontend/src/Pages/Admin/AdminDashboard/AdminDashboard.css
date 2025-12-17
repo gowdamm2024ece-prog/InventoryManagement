@@ -11,10 +11,30 @@
   padding: 20px;
 }
 
-.admin-sidebar h2 {
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 20px;
+}
+
+.admin-sidebar h2 {
+  margin: 0;
   font-size: 22px;
-  text-align: center;
+}
+
+.logout-btn {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.logout-btn:hover {
+  background: #b91c1c;
 }
 
 .admin-link {

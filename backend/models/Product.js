@@ -15,6 +15,10 @@ const productSchema = new mongoose.Schema(
     stock: {
       type: Number,
       default: 0
+    },
+    image: {
+      type: String,
+      default: ""
     }
   },
   { timestamps: true }

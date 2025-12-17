@@ -15,7 +15,8 @@ function AllProducts() {
   const [editData, setEditData] = useState({
     name: "",
     price: "",
-    stock: ""
+    stock: "",
+    image: ""
   });
 
   // Fetch products
@@ -34,7 +35,8 @@ function AllProducts() {
     setEditData({
       name: product.name,
       price: product.price,
-      stock: product.stock
+      stock: product.stock,
+      image: product.image || ""
     });
   };
 
@@ -51,6 +53,7 @@ function AllProducts() {
       <table className="products-table">
         <thead>
           <tr>
+            <th>Image</th>
             <th>Name</th>
             <th>Price (₹)</th>
             <th>Stock</th>
@@ -61,6 +64,24 @@ function AllProducts() {
         <tbody>
           {products.map(product => (
             <tr key={product._id}>
+              <td>
+                {editId === product._id ? (
+                  <input
+                    type="url"
+                    placeholder="Image URL"
+                    value={editData.image}
+                    onChange={e =>
+                      setEditData({ ...editData, image: e.target.value })
+                    }
+                  />
+                ) : (
+                  product.image ? (
+                    <img src={product.image} alt={product.name} className="product-image" />
+                  ) : (
+                    "No Image"
+                  )
+                )}
+              </td>
               <td>
                 {editId === product._id ? (
                   <input

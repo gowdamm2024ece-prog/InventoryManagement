@@ -60,3 +60,10 @@ button {
 button:hover {
   opacity: 0.85;
 }
+
+.product-image {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+}

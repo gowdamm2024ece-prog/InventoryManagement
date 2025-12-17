@@ -20,6 +20,17 @@ export const getAllOrders = async (req, res) => {
   }
 };
 
+export const updateOrder = async (req, res) => {
+  try {
+    const order = await Order.findByIdAndUpdate(req.params.id, req.body, { new: true })
+      .populate("user")
+      .populate("products.product");
+    res.json(order);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
 export const deleteOrder = async (req, res) => {
   try {
     await Order.findByIdAndDelete(req.params.id);
