@@ -73,15 +73,6 @@ const Register = () => {
             required
           />
 
-          <select
-            className="auth-input"
-            value={role}
-            onChange={(e) => setRole(e.target.value)}
-          >
-            <option value="user">User</option>
-            <option value="admin">Admin</option>
-          </select>
-
           <button type="submit" className="auth-btn" disabled={loading}>
             {loading ? "Registering..." : "Register"}
           </button>

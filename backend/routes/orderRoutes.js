@@ -1,10 +1,5 @@
 import express from "express";
-import {
-  placeOrder,
-  getAllOrders,
-  updateOrder,
-  deleteOrder
-} from "../controllers/orderController.js";
+import {placeOrder, getAllOrders, updateOrder,deleteOrder} from "../controllers/orderController.js";
 
 const router = express.Router();
 

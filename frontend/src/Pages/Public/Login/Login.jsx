@@ -22,7 +22,6 @@ const Login = () => {
       const userData = await dispatch(loginUser({ email, password }));
       dispatch(change_user(userData));
       
-      // Navigate based on user role
       if (userData.role === 'admin') {
         navigate('/admin');
       } else {
